@@ -1,0 +1,129 @@
+substitutions:
+  # Bench unit only. Confirm both states and the mounted refill point before shipping.
+  probe_wet_max: '1.25'
+  probe_dry_min: '1.55'
+  probe_plausible_floor: '0.65'
+
+esphome:
+  name: tree-minder
+  friendly_name: TreeMinder
+  on_boot:
+    priority: -100
+    then:
+      - logger.log: 'Tree Water bench booted; audio hardware is not required for setup.'
+
+esp32:
+  variant: esp32c3
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [wifi, captive_portal]
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: INFO
+
+wifi:
+  id: tree_wifi
+  min_auth_mode: WPA2
+  power_save_mode: NONE
+  reboot_timeout: 0s
+  ap:
+    ap_timeout: 15s
+    ssid: 'TreeMinder Setup'
+    password: !secret setup_password
+  on_connect:
+    - lambda: |-
+        esphome::captive_portal::global_captive_portal->ensure_status_server();
+        for (const auto &ip : id(tree_wifi).get_ip_addresses()) {
+          if (ip.is_ip4() && ip.is_set()) {
+            char buf[esphome::network::IP_ADDRESS_BUFFER_SIZE];
+            ESP_LOGI("bench", "HOME_WIFI_CONNECTED %s", ip.str_to(buf));
+          }
+        }
+
+captive_portal:
+  compression: gzip
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          static bool active = false;
+          static uint32_t started = 0;
+          if (!id(tree_wifi).is_ap_active()) {
+            active = false;
+            return;
+          }
+          if (!active) {
+            active = true;
+            started = millis();
+            ESP_LOGI("bench", "SETUP_AP_ACTIVE");
+          }
+          if (millis() - started >= 600000u) {
+            ESP_LOGI("bench", "Setup window expired; reconnect USB power to retry.");
+            id(tree_wifi).disable();
+          }
+
+sensor:
+  - platform: adc
+    id: probe_voltage
+    pin: GPIO4
+    attenuation: auto
+    update_interval: 1s
+    filters:
+      - median:
+          window_size: 5
+          send_every: 1
+          send_first_at: 1
+    on_value:
+      then:
+        - lambda: |-
+            const int32_t mv = std::isfinite(x) && x >= 0.0f && x <= 3.3f
+                ? static_cast<int32_t>(lroundf(x * 1000.f)) : -1;
+            const auto state = esphome::captive_portal::classify_probe(
+                x, ${probe_wet_max}f, ${probe_dry_min}f, ${probe_plausible_floor}f);
+            esphome::captive_portal::global_captive_portal->set_probe(mv, state);
+
+output:
+  - platform: gpio
+    id: alarm_out
+    pin: GPIO5
+
+script:
+  - id: chirp
+    mode: single
+    then:
+      - repeat:
+          count: 3
+          then:
+            - output.turn_on: alarm_out
+            - delay: 140ms
+            - output.turn_off: alarm_out
+            - delay: 160ms
+
+binary_sensor:
+  - platform: template
+    id: refill_needed
+    # Bench thresholds from the original probe; recalibrate on the new unit.
+    lambda: |-
+      if (!id(probe_voltage).has_state() || !std::isfinite(id(probe_voltage).state)) return {};
+      const auto v = id(probe_voltage).state;
+      if (v > ${probe_dry_min}f) return true;
+      if (v < ${probe_wet_max}f) return false;
+      if (!id(refill_needed).has_state()) return {};
+      return id(refill_needed).state;
+    filters:
+      - delayed_on: 30s
+      - delayed_off: 15s
+    on_press:
+      - logger.log: 'LOW_WATER_BENCH_CHIRP'
+      - script.execute: chirp
+    on_release:
+      - script.stop: chirp
+      - output.turn_off: alarm_out

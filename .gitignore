@@ -1,0 +1,14 @@
+secrets.yaml
+.env
+.env.*
+.esphome/
+components/
+__pycache__/
+*.bin
+*.elf
+*.log
+*.pem
+*.key
+/test_probe_status
+/firmware/test_probe_status
+private/
