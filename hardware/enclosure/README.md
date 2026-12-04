@@ -14,6 +14,10 @@ Preview render is reproducible with `render_preview.py` from a Blender install; 
 
 ---
 
+## Recommended: PCB enclosure v2
+
+The cleaner integrated design is [`pcb_case_v2/`](pcb_case_v2/README.md): a low-profile screw-fastened clamshell with an 8.5 mm tree-stand rim saddle. It keeps the electronics outside the basin and only the probe blade enters the water. The hook variants below are earlier experiments.
+
 ## Tree-stand hook variant
 
 The hook variant uses the v8-style 8.5 mm U-saddle at the **front rim edge** so the electronics stay outside the stand and only the probe blade drops into the water. The earlier rear-hook placement is superseded. See [`HOOK_CASE_README.md`](HOOK_CASE_README.md) and [`hook_case_render.png`](hook_case_render.png). Rim thickness is assumed ~6.5 mm; print the hook coupon first.
