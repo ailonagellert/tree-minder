@@ -70,6 +70,8 @@ cable_pass_w     = 5.00;   // Right-side saddle width in partition wall (px=34.3
 cable_pass_z0    = 6.20;   // Partition wall retains main PCB up to Z=6.2, open above for wires
 
 // --- Tree-Stand Basin Rim Hook / U-Saddle Parameters (derived from v8 cradle lip) ---
+// Mount orientation: hook at the FRONT rim edge, case body OUTSIDE the stand,
+// probe blade hanging DOWN/inside. The previous rear hook hung the case in water.
 // Assumed tree-stand basin rim: ~6.50 mm nominal thickness (from v8 prototype NOTES.md)
 rim_nom_t        = 6.50;   // Nominal basin rim thickness (assumed)
 hook_slot_w      = 8.50;   // Open U-saddle slot width (+2.00 mm print & rim lip clearance)
@@ -78,14 +80,14 @@ hook_bridge_t    = 4.00;   // Top bridge thickness along +Y (10 x 0.4 mm perimet
 hook_neck_x0     = 31.20;  // Neck X-start (> ant_x1_asm = 30.40, clears antenna keepout X-band)
 hook_neck_x1     = 41.60;  // Neck X-end (= base_w - base_corner_r, flush on flat back wall)
 hook_neck_z1     = 2.60;   // Neck Z-height (0.40 mm clear below lid z_skirt_bot = 3.00)
-hook_lid_gap     = 0.40;   // Y-clearance behind lid back wall (Y_asm = 35.30)
-hook_lip_y0      = 24.00;  // Outer lip bottom Y_asm (1.84 mm clear above J2 opening Y_max = 22.16)
+hook_lid_gap     = 0.40;   // Y-clearance from case front edge to hook bridge
+hook_lip_y0      = -11.70; // Outer lip bottom Y_asm, toward water side
 hook_fillet_r    = 1.00;   // Outer corner fillet radius (matches v8 CRADLE_FILLET_R = 1.00)
 hook_chamfer_x   = 1.20;   // Mouth lead-in chamfer X flare at tip (flares slot to 9.70 mm)
 hook_chamfer_y   = 1.50;   // Mouth lead-in chamfer Y length (support-free in XY)
 hook_rib_protrude= 0.80;   // Internal alignment rib depth into slot (7.70 mm min throat >= 6.5 mm)
 hook_rib_w       = 2.40;   // Alignment rib Y-span (0.80 mm flat crest + 0.80 mm 45-deg flanks)
-hook_rib_yc      = 28.50;  // Alignment rib Y-center along drop-lip
+hook_rib_yc      = -7.20;  // Alignment rib Y-center along drop-lip
 hook_corner_gusset = 0.80; // Inner roof-to-lip 45-deg stress relief fillet
 
 // --- Derived Coordinates (Assembly Frame, Z=0 at base bottom, main tray outer corner at (0,0)) ---
@@ -126,8 +128,8 @@ lid_total_d   = total_base_d + 2 * lid_margin;          // 78.4
 hook_slot_x0  = base_w + lid_margin;                    // 44.30 (aligned with lid outer right wall)
 hook_slot_x1  = hook_slot_x0 + hook_slot_w;             // 52.80
 hook_outer_x1 = hook_slot_x1 + hook_wall_t;             // 56.40
-hook_y_in     = base_d + lid_margin + hook_lid_gap;     // 35.70 (0.40 mm behind lid back wall 35.30)
-hook_y_out    = hook_y_in + hook_bridge_t;              // 39.70
+hook_y_in     = 0.00 + hook_lid_gap;                    // 0.40 (front rim edge of main tray)
+hook_y_out    = hook_y_in + hook_bridge_t;              // 4.40
 
 // --- Coordinate Mapping Helpers (Main PCB local frame origin at px=0, py=0) ---
 function px(kx) = kx - pcb_kicad_x0;
@@ -342,12 +344,13 @@ module case_base_asm() {
     translate([bay_x1 - probe_stop_w, y_probe_top - eps, floor_t - eps])
         cube([probe_stop_w + eps, probe_stop_d + eps, z_probe_top - floor_t + eps]);
 
-    // Back (+Y) tree-stand rim hook:
+    // Front rim-edge tree-stand hook (case body OUTSIDE, blade INSIDE water):
     // 1) Under-skirt neck (Z=0..2.60) clearing lid skirt (z_skirt_bot=3.00) and antenna keepout (X>30.4)
-    translate([hook_neck_x0, base_d - 0.80, 0])
-        cube([hook_neck_x1 - hook_neck_x0, (hook_y_in - (base_d - 0.80)) + hook_fillet_r + 0.10, hook_neck_z1]);
+    hook_neck_y0 = hook_y_in - 2.60;
+    translate([hook_neck_x0, hook_neck_y0, 0])
+        cube([hook_neck_x1 - hook_neck_x0, (hook_y_in - hook_neck_y0) + hook_fillet_r + 0.10, hook_neck_z1]);
 
-    // 2) Full-height U-saddle hook behind lid back wall (Y >= 35.70)
+    // 2) Full-height U-saddle hook at the front rim edge, lip toward water side
     extruded_hook_3d(
         hook_neck_x0, hook_slot_x1, hook_outer_x1,
         hook_y_in, hook_y_out, hook_lip_y0,

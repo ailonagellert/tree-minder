@@ -16,7 +16,7 @@ Preview render is reproducible with `render_preview.py` from a Blender install; 
 
 ## Tree-stand hook variant
 
-The latest variant adds a printed rear U-hook for hanging the assembled case on the tree-stand basin rim. It keeps the enclosed probe head and front blade slot. See [`HOOK_CASE_README.md`](HOOK_CASE_README.md) and [`hook_case_render.png`](hook_case_render.png). Rim thickness is assumed ~6.5 mm; print the hook coupon first.
+The hook variant uses the v8-style 8.5 mm U-saddle at the **front rim edge** so the electronics stay outside the stand and only the probe blade drops into the water. The earlier rear-hook placement is superseded. See [`HOOK_CASE_README.md`](HOOK_CASE_README.md) and [`hook_case_render.png`](hook_case_render.png). Rim thickness is assumed ~6.5 mm; print the hook coupon first.
 
 ## Probe-head variant
 

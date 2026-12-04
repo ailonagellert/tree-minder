@@ -68,12 +68,12 @@ light("Rim", (60, 130, 100), 40000, 90, (math.radians(-50), 0, 0))
 
 cam_data = bpy.data.cameras.new("Cam")
 cam_data.type = "ORTHO"
-cam_data.ortho_scale = 135
+cam_data.ortho_scale = 105
 cam = bpy.data.objects.new("Cam", cam_data)
 scene.collection.objects.link(cam)
-cam.location = (105, 115, 95)
+cam.location = (105, -105, 95)
 import mathutils
-target = mathutils.Vector((28, 40, 8))
+target = mathutils.Vector((28, 35, 8))
 cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
 scene.camera = cam
 
