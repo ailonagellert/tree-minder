@@ -17,6 +17,10 @@ TreeMinder is a DIY Christmas tree water monitor built around an ESP32-C3. It te
 - **Local-first & private:** Captive-portal Wi-Fi provisioning (`TreeMinder Setup`) with no cloud dependency or external telemetry.
 - **Rim-mounted 3D-printed case:** Stepped L-shaped clamshell designed to clip onto the tree stand basin rim and keep the ESP32-C3 and connectors above the water line. Real-stand fit is not verified.
 
+## Compact PCB and enclosure (prototype revision)
+
+The current hardware revision is a 39 × 30 mm one-sided carrier board using an FCC-granted ESP32-C3-WROOM-02-N4 module, a 2.54 mm probe header, EN RC delay capacitor, and USB ESD protection. KiCad sources, DRC, BOM, Gerbers and placement files are in [`hardware/pcb`](hardware/pcb). A parametric 3D-printable case for that board, with a separate fit coupon, is in [`hardware/enclosure`](hardware/enclosure). Both are prototypes: enclosure fit, RF exposure, Part 15B host compliance and real-stand mounting still need validation.
+
 ## Parts and wiring
 
 - **ESP32-C3 development board** with 4 MB flash and native USB for this configuration.
