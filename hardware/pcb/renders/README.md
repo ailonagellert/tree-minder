@@ -1,9 +1,9 @@
 # PCB renders
 
-These images were generated from `treeminder.kicad_pcb` with `kicad-cli pcb render`.
+Generated from `treeminder.kicad_pcb` with `kicad-cli pcb render`.
 
-- `top.png` — top-down layout view. Best for reading placement, routing, silkscreen, and the antenna keepout.
-- `iso.png` — angled footprint-level view. Useful for seeing the board outline and general layout.
-- `bottom.png` — bottom-side view.
+- `top.png` — top-side placement, routing, silkscreen, keepout, connectors and ESD parts
+- `bottom.png` — bottom-side view; the ESP32-C3-WROOM-02 footprint and clear antenna area are here
+- `iso.png` — angled bottom-side view
 
-These are **footprint-level renders**, not assembly photos: no 3D component body models are installed, so parts appear as pads and silkscreen outlines only. They are useful for layout review, not mechanical fit or enclosure validation.
+These are footprint-level renders, not assembly photos. Component bodies/heights are not modeled. They are useful for layout review, not mechanical fit, RF compliance, or enclosure validation.
