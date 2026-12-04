@@ -16,7 +16,7 @@ The schematic, netlist, routing, and DRC were generated and reviewed locally. Fi
 - `route_board.py` — reproducible pcbnew routing/zone script
 - `scripts/` — schematic and initial board builders (portable paths)
 - `BOM.md`, `BOM_JLC.csv` — bill of materials with candidate LCSC numbers
-- `drc.rpt`, `FINISH_REPORT.md`, `FINISH_ROUTE_REPORT.md` — verification notes
+- `drc.rpt`, `FINISH_REPORT.md`, `FINISH_ROUTE_REPORT.md`, `TOP_SIDE_RESULT.md` — verification notes
 - `renders/` — top, isometric, and bottom PCB images
 - `fab/` — Gerbers, drill files, placement CSV, and fabrication README
 
@@ -24,18 +24,22 @@ The schematic, netlist, routing, and DRC were generated and reviewed locally. Fi
 
 - Outline: **39 × 30 mm**
 - Layers: **2**
-- Radio: ESP32-C3-WROOM-02-N4 on-board PCB antenna, **U2 on B.Cu**
+- Radio: ESP32-C3-WROOM-02-N4 on-board PCB antenna, **all 17 components on F.Cu**
 - Antenna rule area: `(108.5, 101.0)` to `(128.5, 107.5)` mm, no tracks/vias/pads/pour
 - USB-C: native USB Serial/JTAG; ESD protection on D−, D+, and VBUS via U3
 - Probe: **3-pin 2.54 mm header** to match the ALMOCN probe lead, no adapter needed
 - EN: 10 kΩ pull-up plus **C5 1 µF** to GND for power-on RC delay
 - No battery, no audio, no second radio
 
-## Renders and assembly caveat
+## Single-side assembly
 
-See `renders/top.png`, `renders/bottom.png`, and `renders/iso.png`. These are footprint-level CAD renders: pads, traces, silkscreen, board outline, and antenna keepout are visible; component body models are not installed. Because U2 is bottom-side, the module footprint is best seen in `renders/bottom.png`.
+U2 was restored to the **top side** after the EN capacitor, probe header and ESD device were added. All 17 footprints are on F.Cu. J2 is a through-hole header and may still need manual insertion, but the board no longer forces two-sided SMT assembly.
 
-Two-sided assembly is required. Confirm the real module height and antenna clearance against the new enclosure before ordering.
+See `fab/README.md` for quoting notes and `TOP_SIDE_RESULT.md` for the verification trail.
+
+## Renders
+
+See `renders/top.png`, `renders/iso.png`, and `renders/bottom.png`. These are footprint-level CAD renders: pads, traces, silkscreen, board outline, and antenna keepout are visible; component body models are not installed.
 
 ## Opening in KiCad
 
@@ -59,7 +63,7 @@ treeminder-pos.csv
 BOM_JLC.csv
 ```
 
-Ask for two-sided SMT assembly. LCSC numbers are candidate parts from public listings and must be rechecked for stock, price, packaging, and footprint match before a real order.
+Ask the assembler to confirm Economic PCBA eligibility. JLCPCB's published fee table separates Economic PCBA from Standard single-side and double-side assembly; verify current fees at quote time. LCSC numbers are candidate parts from public listings and must be rechecked for stock, price, packaging, and footprint match before a real order.
 
 ## Important caveat
 

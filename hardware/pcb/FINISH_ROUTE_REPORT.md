@@ -1,3 +1,5 @@
+> Superseded by `TOP_SIDE_RESULT.md`: U2 was restored to F.Cu and all 17 parts are now top-side.
+
 # Finish Route Report
 
 ## Summary of Changes
