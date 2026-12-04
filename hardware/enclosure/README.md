@@ -2,6 +2,10 @@
 
 Parametric, support-free 3D-printable enclosure for [`treeminder.kicad_pcb`](treeminder.kicad_pcb) (`39.0 x 30.0 x 1.6 mm`), generated from [`treeminder_case.scad`](treeminder_case.scad).
 
+![TreeMinder Fully Assembled](assembled.png)
+
+> **Assembly render note:** `assembled.png` shows the closed case with a simplified USB-C plug/cable and a representative capacitive probe board. It is a CAD concept render, not a photo, a printed-fit check, or evidence of water/RF performance. Reproduce it with `render_assembled_exterior.py`.
+
 ![TreeMinder Case Preview](render.png)
 
 Preview render is reproducible with `render_preview.py` from a Blender install; it is an exploded concept view, not a fit test.
