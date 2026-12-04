@@ -17,6 +17,11 @@ The schematic, netlist, routing, and DRC were generated locally. The final DRC r
 - `BOM.md` — bill of materials
 - `FINISH_REPORT.md` — routing and verification notes
 - `drc.rpt` — final DRC report
+- `renders/` — top, isometric, and bottom PCB images
+
+## Renders
+
+See `renders/top.png` and `renders/iso.png`. These are footprint-level CAD renders: pads, traces, silkscreen, board outline, and antenna keepout are visible; component body models are not installed.
 
 ## Board facts
 
