@@ -14,6 +14,10 @@ Preview render is reproducible with `render_preview.py` from a Blender install; 
 
 ---
 
+## Tree-stand hook variant
+
+The latest variant adds a printed rear U-hook for hanging the assembled case on the tree-stand basin rim. It keeps the enclosed probe head and front blade slot. See [`HOOK_CASE_README.md`](HOOK_CASE_README.md) and [`hook_case_render.png`](hook_case_render.png). Rim thickness is assumed ~6.5 mm; print the hook coupon first.
+
 ## Probe-head variant
 
 A second variant keeps the **Capacitive Soil Moisture Sensor v2.0 head electronics inside the case** using a front drop-leg; only the thin blade exits. See [`PROBE_CASE_README.md`](PROBE_CASE_README.md) and [`probe_case_render.png`](probe_case_render.png). Probe dimensions are assumptions from the old case CAD/photos, so print its fit coupon first.
