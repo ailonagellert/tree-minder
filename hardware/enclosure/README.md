@@ -14,6 +14,10 @@ Preview render is reproducible with `render_preview.py` from a Blender install; 
 
 ---
 
+## Probe-head variant
+
+A second variant keeps the **Capacitive Soil Moisture Sensor v2.0 head electronics inside the case** using a front drop-leg; only the thin blade exits. See [`PROBE_CASE_README.md`](PROBE_CASE_README.md) and [`probe_case_render.png`](probe_case_render.png). Probe dimensions are assumptions from the old case CAD/photos, so print its fit coupon first.
+
 ## Deliverables
 
 - [`treeminder_case.scad`](treeminder_case.scad) — Fully parametric OpenSCAD source (`part = "base" | "lid" | "coupon" | "assembly"`)
